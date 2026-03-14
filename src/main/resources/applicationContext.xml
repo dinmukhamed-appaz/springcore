@@ -10,7 +10,7 @@
        https://www.springframework.org/schema/context/spring-context.xsd">
 
     <bean id="musicBean"
-          class="ru.alishev.springcourse.ClassicalMusic">
+          class="ru.alishev.springcourse.RockMusic">
     </bean>
 
     <bean id = "musicPlayer"
