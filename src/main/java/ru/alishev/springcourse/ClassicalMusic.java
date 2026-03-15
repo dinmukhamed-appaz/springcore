@@ -1,24 +1,29 @@
 package ru.alishev.springcourse;
 
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
+import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
-import java.util.ArrayList;
-import java.util.List;
+
 
 @Component
+@Scope("singleton")
 public class ClassicalMusic implements Music {
 
-    List<String> songs = new ArrayList<>();
+    @PostConstruct
+    public void doMyInit(){
+        System.out.println("ClassicalMusic doMyInit");
+    }
 
-    {
-        songs.add("Hungarian Rhapsody");
-        songs.add("Eine kleine Nachtmusik ");
-        songs.add("Radetzky March");
+    @PreDestroy
+    public void doMyDestroy(){
+        System.out.println("ClassicalMusic doMyDestroy");
     }
 
     @Override
-    public List<String> getSongs(){
-        return songs;
+    public String getSong(){
+        return "Hungarian Rhapsody";
     }
 
 }
